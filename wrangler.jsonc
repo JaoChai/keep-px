@@ -42,10 +42,5 @@
   "durable_objects": {
     "bindings": [{ "class_name": "Backend", "name": "BACKEND" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }],
-  // ทุก 30 นาที — สั้นกว่า sleepAfter (1h) มากพอที่ container จะไม่หลับ
-  // จนพลาดรอบ cleanup ที่เป็น ticker อยู่ใน Go (main.go:112)
-  "triggers": {
-    "crons": ["*/30 * * * *"]
-  }
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }]
 }

@@ -5,7 +5,8 @@ import { normalizeClientIP } from "./client-ip";
 
 export class Backend extends Container {
   defaultPort = 8080;
-  sleepAfter = "1h";
+  // Sleep after 10m idle so low traffic scales to zero; Go cleanup runs 5m after startup.
+  sleepAfter = "10m";
   pingEndpoint = "health";
 
   envVars = {
@@ -127,20 +128,5 @@ export default {
       console.error("failed to reach backend container", error);
       return applySecurityHeaders(await errorPage(env, 502), pathname);
     }
-  },
-
-  /**
-   * Keeps the container awake. The daily retention cleanup runs as an in-process
-   * ticker inside Go (cmd/server/main.go:112), which only fires while the
-   * container is running — this ping is what guarantees that. It deliberately
-   * does not call cleanup itself, so no Go code has to change.
-   */
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext) {
-    ctx.waitUntil(
-      getContainer(env.BACKEND)
-        .fetch(new Request("http://container/health"))
-        .then((res) => console.log("keep-alive ping", res.status))
-        .catch((error) => console.error("keep-alive ping failed", error)),
-    );
   },
 } satisfies ExportedHandler<Env>;
