@@ -42,5 +42,9 @@
   "durable_objects": {
     "bindings": [{ "class_name": "Backend", "name": "BACKEND" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backend"] }],
+  // Empty array required to remove the deployed */30 cron; omitting triggers leaves it in place.
+  "triggers": {
+    "crons": []
+  }
 }
